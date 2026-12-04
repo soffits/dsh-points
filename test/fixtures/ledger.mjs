@@ -1,9 +1,4 @@
 #!/usr/bin/env node
-/**
- * A ledger for tests (docs/ledger-protocol.md): `ledger.mjs <state.json> <verb...> --json`.
- * The state file holds `players` (person -> balance), the `shop`, `tickets`, `pending` (person -> item keys
- * waiting for approval), `fail` and every call in `calls`.
- */
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const [file, ...argv] = process.argv.slice(2)

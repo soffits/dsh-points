@@ -1,15 +1,5 @@
-/**
- * The offer: one dialog at a time, asked for with `offer({ item, source })`.
- * It quotes the item from the Host (the ledger answers each time), shows the
- * price and the person's balance, and on Buy buys it there; the promise
- * resolves true when the action may go on (bought, already held, or nothing
- * owed) and false when the person says not now. Offers asked for while one is
- * open wait their turn.
- */
-
 const KEY = /^[A-Za-z0-9_-]{1,40}:[A-Za-z0-9_.-]{1,80}$/
 
-/** Pick a text for `language` from a string or a `{ tag: text }` map: exact tag, primary subtag, English, any. */
 export function pickText(value, language = 'en') {
   if (typeof value === 'string') return value
   if (value === null || typeof value !== 'object') return ''
@@ -23,10 +13,6 @@ export function pickText(value, language = 'en') {
   return typeof value[found] === 'string' ? value[found] : ''
 }
 
-/**
- * @param {{ fetchJson: (path: string, init?: object) => Promise<object>, newSource: () => string }} io
- *   fetchJson resolves with the JSON body or rejects with an Error carrying the server's message
- */
 export function createOffers({ fetchJson, newSource }) {
   let current = null
   let queue = Promise.resolve()
@@ -55,7 +41,6 @@ export function createOffers({ fetchJson, newSource }) {
             if (view.plays === false || view.valid) finish(true)
             else update({ phase: 'ready', view })
           } catch (error) {
-            // Spent or held elsewhere meanwhile: the ledger's answer now says how, in the dialog's own words.
             const view = error.code === 'short' || error.code === 'pending'
               ? await fetchJson(`api/points/quote?item=${encodeURIComponent(request.item)}`).catch(() => null)
               : null
@@ -72,11 +57,6 @@ export function createOffers({ fetchJson, newSource }) {
   }
 
   return {
-    /**
-     * Offer `item` (a shop key, `<plugin>:<name>`) at the moment of an action. `source` names the purchase
-     * (`<plugin>:<id>`) so a repeated press buys once; without one, each offer is its own purchase.
-     * @returns {Promise<boolean>} true when the action may go on
-     */
     offer({ item, source } = {}) {
       if (typeof item !== 'string' || !KEY.test(item)) return Promise.reject(new TypeError(`offer needs an item key <plugin>:<name>, not ${JSON.stringify(item)}`))
       const request = { item, source: typeof source === 'string' && source !== '' ? source : newSource() }

@@ -3,7 +3,6 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { createOffers, pickText } from '../src/client/offer.js'
 
-/** A Host that answers the dialog's routes from `views` (item -> view) and records each call. */
 function host(views, { buyError } = {}) {
   const calls = []
   const fetchJson = async (path, init) => {

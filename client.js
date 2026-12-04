@@ -91,11 +91,6 @@ function createOffers({ fetchJson: fetchJson2, newSource }) {
     });
   }
   return {
-    /**
-     * Offer `item` (a shop key, `<plugin>:<name>`) at the moment of an action. `source` names the purchase
-     * (`<plugin>:<id>`) so a repeated press buys once; without one, each offer is its own purchase.
-     * @returns {Promise<boolean>} true when the action may go on
-     */
     offer({ item, source } = {}) {
       if (typeof item !== "string" || !KEY.test(item)) return Promise.reject(new TypeError(`offer needs an item key <plugin>:<name>, not ${JSON.stringify(item)}`));
       const request = { item, source: typeof source === "string" && source !== "" ? source : newSource() };

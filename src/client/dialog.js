@@ -1,9 +1,3 @@
-/**
- * The offer as a DSH dialog: the item and what it is, a small receipt (price,
- * the person's points, what is left after buying or still to earn), and Not
- * now / Buy. Short of points or waiting for approval, it says so and offers
- * only OK. Escape and the mask are Not now.
- */
 import { createElement as h, useSyncExternalStore } from 'react'
 import { Button, Modal } from '@deepseek-ai/dsh-client-ui-primitives'
 import { pickText } from './offer.js'
@@ -21,9 +15,6 @@ export const STYLE = `
 @media (width<=640px),(pointer:coarse){.dp-footer>*{flex:1 1 0;min-height:44px}}
 `
 
-/**
- * @param {{ offers: ReturnType<import('./offer.js').createOffers>, t: Function, useLanguage: () => string }} deps
- */
 export function createDialog({ offers, t, useLanguage }) {
   function Cell({ label, value, tone }) {
     return h('div', { className: 'dp-cell' },

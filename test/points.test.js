@@ -11,7 +11,6 @@ import { createRoutes } from '../src/routes.js'
 const SERIES = Object.freeze({ key: 'media:new_series', name: { en: 'Start a new series', fr: 'Commencer une série' }, about: 'Going on with one stays free', cost: 30 })
 const NIGHT = Object.freeze({ key: 'media:binge_night', name: 'Binge night', cost: 40, uses: 0, until: '06:00' })
 
-/** A ledger over a state file (test/fixtures/ledger.mjs): `players` maps a person to their balance. */
 function fixture(t, players, extra = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'dsh-points-'))
   t.after(() => rmSync(dir, { recursive: true, force: true }))

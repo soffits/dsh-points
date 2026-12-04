@@ -1,12 +1,3 @@
-/**
- * Web half of @soffits/dsh-points: provides `ctx.points` to other plugins'
- * Web halves and draws the offer dialog in the shell's overlay.
- *
- *   const yes = await ctx.points.offer({ item: 'media:new_series', source: 'media:series:42' })
- *
- * Words come from locale/<tag>.json (bundled by scripts/build.mjs); no text a
- * person reads is in code.
- */
 import { useCallback, useSyncExternalStore } from 'react'
 import locales from 'virtual:locales'
 import { STYLE, createDialog } from './dialog.js'
@@ -16,7 +7,6 @@ export const NS = 'dsh-points'
 export const name = 'points'
 export const inject = ['slots', 'locale']
 
-/** JSON from one of the Host's routes; a failure rejects with the server's message and code. */
 async function fetchJson(path, init = {}) {
   const response = await fetch(new URL(path, document.baseURI), { ...init, headers: { 'content-type': 'application/json' }, credentials: 'same-origin' })
   const body = await response.json().catch(() => null)

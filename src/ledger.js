@@ -1,16 +1,9 @@
-/**
- * The points ledger, a command speaking docs/ledger-protocol.md: the plugin
- * adds a verb and its arguments to the configured program and reads one JSON
- * document from the last line of stdout. The ledger keeps every number;
- * nothing here remembers a balance or a ticket.
- */
 import { spawn } from 'node:child_process'
 
 const MAX_OUTPUT = 1024 * 1024
 
 const ledgerError = (message) => Object.assign(new Error(message), { code: 'ledger' })
 
-/** Run `argv`; resolves with the exit code, stdout and the tail of stderr. */
 export function runCommand(argv, { env, timeoutMs }) {
   return new Promise((resolve, reject) => {
     const [command, ...args] = argv
@@ -36,15 +29,10 @@ export function runCommand(argv, { env, timeoutMs }) {
 
 const lastLine = text => text.trim().split('\n').filter(Boolean).pop() ?? ''
 
-/**
- * @param {{ command: string[], env?: Record<string, string>, timeoutSeconds?: number }} config
- * @param {{ run?: typeof runCommand }} [options]
- */
 export function createLedger(config, { run = runCommand } = {}) {
   const enabled = config.command.length > 0
   const timeoutMs = (config.timeoutSeconds ?? 20) * 1000
 
-  /** One verb: `[verb, person, ...args]`. Throws a `ledger` error with the ledger's own message when it fails. */
   async function ask(args) {
     if (!enabled) throw ledgerError('no ledger command is set')
     const { code, stdout, stderr } = await run([...config.command, ...args, '--json'], { env: config.env, timeoutMs })
@@ -53,7 +41,6 @@ export function createLedger(config, { run = runCommand } = {}) {
       const answer = JSON.parse(lastLine(stdout))
       if (answer !== null && typeof answer === 'object') return answer
     } catch {
-      // Reported below.
     }
     throw ledgerError('the ledger did not answer with JSON')
   }
