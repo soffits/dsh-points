@@ -1,6 +1,6 @@
 {
   "name": "@soffits/dsh-points",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Spend earned points inside DeepSeek Harness: any plugin can price an extra, and at the moment of the action the person sees the price and their balance in one dialog and buys it there, through the points ledger they already keep.",
   "type": "module",
   "license": "MIT",
@@ -56,7 +56,7 @@
   "icon": "./icon.svg",
   "engines": {
     "node": ">=22",
-    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+    "dsh": ">=0.2.2-rc.1 <0.4.0-0"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
