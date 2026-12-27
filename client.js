@@ -1,4 +1,4 @@
-/* @soffits/dsh-points 0.1.2: built by scripts/build.mjs from src/client/ and locale/. Do not edit. */
+/* @soffits/dsh-points 0.1.3: built by scripts/build.mjs from src/client/ and locale/. Do not edit. */
 window.__ModuleLoader__.load({
   id: "@soffits/dsh-points",
   factory: (require) => {
